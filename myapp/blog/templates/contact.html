@@ -1,0 +1,321 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact | Hobby Explorer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #d97706;
+  --shadow: 0 20px 40px rgba(0,0,0,0.08);
+  --radius: 28px;
+}
+
+
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.35s ease;
+}
+
+body {
+  width: 100vw;
+  height: auto;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  padding: 60px 20px;
+  animation: pageFade 1s ease forwards;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADER */
+.header {
+  
+  margin: auto;
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+}
+
+.header h1:hover {
+  letter-spacing: 1px;
+  transform: scale(1.03);
+}
+
+.header p {
+  color: var(--muted);
+  max-width: 520px;
+  margin: auto;
+}
+
+.header p:hover {
+  color: var(--text);
+}
+
+/* GRID */
+.grid {
+  max-width: 1100px;
+  margin: auto;
+  columns: 3 280px;
+  column-gap: 30px;
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+  overflow: hidden;
+  break-inside: avoid;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: cardReveal 0.8s ease forwards;
+}
+
+.card:nth-child(1){animation-delay:.2s}
+.card:nth-child(2){animation-delay:.4s}
+.card:nth-child(3){animation-delay:.6s}
+
+@keyframes cardReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-14px) scale(1.03);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+.image {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+}
+
+.card:hover .image {
+  transform: scale(1.12);
+}
+
+/* CONTENT */
+.card-content {
+  padding: 28px;
+}
+
+.card-content h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+.card-content h3:hover {
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.card-content p {
+  color: var(--muted);
+}
+
+.card-content p:hover {
+  color: var(--text);
+}
+
+/* FORM */
+.field {
+  margin-top: 20px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  background: #fafafa;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--accent);
+  background: #fff;
+}
+
+.field input:focus,
+.field textarea:focus {
+  transform: scale(1.03);
+  box-shadow: 0 12px 25px rgba(217,119,6,0.18);
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 25px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 25px 45px rgba(217,119,6,0.55);
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #fff;
+  padding: 16px 22px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: none;
+  animation: toastUp .4s ease;
+}
+
+@keyframes toastUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast:hover {
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+  margin-top: 120px;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer:hover {
+  color: var(--text);
+  letter-spacing: 0.6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .grid { columns: 2 260px; }
+}
+@media (max-width: 600px) {
+  .grid { columns: 1; }
+  .header h1 { font-size: 2.4rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Let’s Connect</h1>
+  <p>Travel stories, collaborations, or just a friendly hello — we’d love to hear from you.</p>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="image" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee')"></div>
+    <div class="card-content">
+      <h3>Our Journey</h3>
+      <p>We explore the world slowly, capturing stories worth remembering.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-content">
+      <h3>Send a Message</h3>
+      <form id="contactForm">
+        <div class="field"><input id="name" placeholder="Your name"></div>
+        <div class="field"><input id="email" placeholder="Email address"></div>
+        <div class="field"><textarea id="message" placeholder="Your message"></textarea></div>
+        <button class="btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="image" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470')"></div>
+    <div class="card-content">
+      <h3>Based Everywhere</h3>
+      <p>We’re digital nomads — always somewhere new 🌍</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2025 Hobby Explorer | Travel Blog Website</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const form = document.getElementById('contactForm');
+const toast = document.getElementById('toast');
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  setTimeout(()=>toast.style.display='none',3000);
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if(!name || !email || !message){
+    showToast('Please fill in all fields');
+    return;
+  }
+
+  // 🔴 CHANGE THIS TO YOUR WHATSAPP NUMBER
+  const phoneNumber = "917904156285"; // example: 919876543210
+
+  const whatsappMessage =
+    `Hello 👋%0A%0A` +
+    `Name: ${name}%0A` +
+    `Email: ${email}%0A%0A` +
+    `Message:%0A${message}`;
+
+  const whatsappURL =
+    `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+
+  showToast('Redirecting to WhatsApp…');
+
+  setTimeout(() => {
+    window.open(whatsappURL, '_blank');
+    form.reset();
+  }, 800);
+});
+</script>
+
+
+</body>
+</html>
+{% endblock %}

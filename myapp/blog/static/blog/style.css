@@ -1,0 +1,89 @@
+.navbar-nav{
+    margin-left: 60%;
+}
+
+
+#carouselExampleControlsNoTouching img{
+    
+    margin-top: 100px;
+    overflow: hidden;
+}
+#qwer{
+    text-align: center;
+    margin-top: 20px;
+    position: relative;
+    bottom: 110px;
+    font-size: 50px;
+    font-family: 'Times New Roman', Times, serif;
+    color: white;
+
+}
+#image1 img{
+    width: 100%;
+    position: relative;
+    bottom: 60px;
+    z-index: -1;
+    overflow: hidden;
+    height: 400px;
+}
+#nav1 li a{
+    color: white;
+
+}
+.collapse a{
+    
+    color: white;
+    font-size: 20px;
+    position: sticky;
+}
+.collapse a:hover{
+    color: black;
+    background-color: rgba(255, 255, 255, 0.486);
+    border-radius: 10px;
+}
+#nav1 li a:hover{
+    color: black;
+    background-color: rgba(255, 255, 255, 0.486);
+    border-radius: 10px;
+}
+#FDBOX1{
+   text-align: center;
+}
+#FDBOX1 img{
+    width: 400px;
+    height: 200px;
+    overflow: hidden;
+
+}
+#FDBOX1 .card{
+    display: inline-block;
+    margin: 20px;
+    transition: 0.3s ease;
+}
+#F4C{
+    text-align: center;
+   
+    font-size: 40px;
+    font-family: 'Times New Roman', Times, serif;
+}
+#FDBOX1 .card:hover{
+    transform: scale(1.05);
+    box-shadow: 10px 10px 30px gray;
+    cursor: pointer;
+}
+.carousel-inner{
+    height:700px;
+    overflow: hidden;
+}
+#text1{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.589);
+    font-size: 60px;
+    font-family: 'Times New Roman', Times, serif;
+    border: 2px solid white
+    ;
+
+}

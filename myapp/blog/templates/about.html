@@ -1,0 +1,475 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Wanderly Travel Blog</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #38bdf8;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --gray: #64748b;
+    }
+
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: all .35s ease;
+    }
+
+    /* BASE */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.8;
+      animation: pageFade 1.2s ease forwards;
+    }
+
+    @keyframes pageFade {
+      from {
+        opacity: 0;
+        transform: translateY(25px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      height: 90vh;
+      background:
+        linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      margin-bottom: 15px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero p {
+      max-width: 640px;
+      font-size: 1.15rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards .4s;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      max-width: 1200px;
+      margin: 100px auto;
+      padding: 0 20px;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* TITLES */
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 12px;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 65%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 10px;
+    }
+
+    .section-title p {
+      margin-top: 18px;
+      color: var(--gray);
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    /* ================= STORY ================= */
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .story img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .story img:hover {
+      transform: scale(1.05);
+    }
+
+    .story p {
+      font-size: 1.05rem;
+      color: #334155;
+    }
+
+    /* ================= VALUES ================= */
+    .values {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .value-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      padding: 35px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .value-card:hover {
+      transform: translateY(-14px) scale(1.04);
+      box-shadow: 0 35px 70px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ================= TIMELINE ================= */
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 45px;
+    }
+
+    .event {
+      margin-bottom: 45px;
+      position: relative;
+      font-size: 1.05rem;
+    }
+
+    .event::before {
+      content: '';
+      position: absolute;
+      left: -56px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    .event:hover {
+      transform: translateX(6px);
+    }
+
+    /* ================= STATS ================= */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat {
+      background: #fff;
+      padding: 45px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat:hover {
+      transform: translateY(-10px);
+    }
+
+    .stat h3 {
+      font-size: 2.7rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ================= CTA ================= */
+    .cta {
+      background: linear-gradient(135deg, var(--primary), #1e3a8a);
+      color: #fff;
+      padding: 90px 20px;
+      text-align: center;
+      border-radius: 40px;
+    }
+
+    .cta:hover {
+      transform: scale(1.02);
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+    }
+
+    .cta a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 45px;
+      background: #fff;
+      color: var(--primary);
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .cta a:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(255, 255, 255, 0.35);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #020617;
+      color: #94a3b8;
+    }
+
+    footer:hover {
+      color: #fff;
+    }
+
+    /* ================= MEDIA QUERIES ================= */
+    @media(max-width:768px) {
+      .hero h1 {
+        font-size: 2.4rem
+      }
+
+      .story {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.features li {
+  background: #f9f9f9;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+.features li:nth-child(1) { animation-delay: 0.2s; }
+.features li:nth-child(2) { animation-delay: 0.4s; }
+.features li:nth-child(3) { animation-delay: 0.6s; }
+.features li:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+strong {
+  display: block;
+  font-size: 1.2em;
+  margin-bottom: 5px;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div>
+      <h1>Our Journey</h1>
+      <p>Travel is not about places, it's about stories, people, and unforgettable moments.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-title">
+      <h2>Who We Are</h2>
+      <p>A travel blog crafted with passion and purpose</p>
+    </div>
+    <div class="story">
+      <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429">
+      <div class="p">
+        <h2>Our Story</h2>
+        <p>
+          Hobby Explorer was born from a love for travel, storytelling, and creative exploration.
+          What started as a personal passion soon evolved into a platform dedicated to sharing
+          authentic experiences from around the globe.
+        </p>
+        <p>
+          We believe travel is not about rushing from place to place, but about slowing down,
+          connecting with cultures, and creating memories that truly matter.
+        </p>
+
+        <ul class="features">
+          <li class="fade-in">
+            <strong>🌍 Authentic Travel</strong>
+            <p>Real stories, hidden places, and honest travel experiences.</p>
+          </li>
+          <li class="fade-in">
+            <strong>📸 Visual Stories</strong>
+            <p>Beautiful visuals that capture moments beyond words.</p>
+          </li>
+          <li class="fade-in">
+            <strong>✈️ Smart Tips</strong>
+            <p>Helpful insights for modern travelers and explorers.</p>
+          </li>
+          <li class="fade-in">
+            <strong>🧭 Slow Travel</strong>
+            <p>Encouraging mindful journeys and meaningful connections.</p>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Our Values</h2>
+      <p>What drives everything we do</p>
+    </div>
+    <div class="values">
+      <div class="value-card">🌍 Authentic travel experiences</div>
+      <div class="value-card">📸 Story-driven photography</div>
+      <div class="value-card">🤝 Respect for cultures</div>
+      <div class="value-card">♻️ Sustainable tourism</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Our Timeline</h2>
+    </div>
+    <div class="timeline">
+      <div class="event"><strong>2019</strong> – Wanderly was born</div>
+      <div class="event"><strong>2021</strong> – 20+ countries explored</div>
+      <div class="event"><strong>2023</strong> – 10k+ readers joined</div>
+      <div class="event"><strong>2025</strong> – Global travel platform</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Our Impact</h2>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <h3 class="count" data-target="35">0</h3>
+        <p>Countries</p>
+      </div>
+      <div class="stat">
+        <h3 class="count" data-target="120">0</h3>
+        <p>Stories</p>
+      </div>
+      <div class="stat">
+        <h3 class="count" data-target="10000">0</h3>
+        <p>Readers</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Join Our Journey</h2>
+    <p>Explore destinations, cultures, and unforgettable experiences with us.</p>
+    <a href="{% url 'blog' %}">Explore Blogs</a>
+  </section>
+
+  <footer>© 2025 Hobby Explorer. All rights reserved.</footer>
+
+  <script>
+    /* Scroll reveal */
+    const sections = document.querySelectorAll('section');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('show');
+      });
+    }, { threshold: .15 });
+    sections.forEach(s => obs.observe(s));
+
+    /* Counter animation */
+    document.querySelectorAll('.count').forEach(counter => {
+      const update = () => {
+        const target = +counter.dataset.target;
+        const count = +counter.innerText;
+        const inc = target / 200;
+        if (count < target) {
+          counter.innerText = Math.ceil(count + inc);
+          setTimeout(update, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      update();
+    });
+  </script>
+
+</body>
+
+</html>
+{% endblock %}
